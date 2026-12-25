@@ -1,66 +1,218 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090909">
-<meta name="description" content="الموقع الرسمي للعبة CameraShooter — مشروع لعبة جماعية بالكاميرا قيد التطوير.">
-<title>CameraShooter | الموقع الرسمي</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CameraShooter LIVE VIDEO ALPHA | ريد رابتور</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Orbitron:wght@600;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #09090d;
+      --bg-card: #12121a;
+      --accent-red: #e6243b;
+      --accent-red-glow: rgba(230, 36, 59, 0.35);
+      --accent-cyan: #19d3f3;
+      --text-main: #f4f4f8;
+      --text-muted: #9a9ab0;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(230, 36, 59, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(25, 211, 243, 0.08), transparent 35%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      line-height: 1.7;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 640px;
+      background: linear-gradient(145deg, rgba(22, 22, 34, 0.96), rgba(14, 14, 20, 0.98));
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 36px 28px;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.5);
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent-red), var(--accent-cyan), transparent);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent-red), #7d0c1b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      box-shadow: 0 0 18px var(--accent-red-glow);
+    }
+
+    .brand-text {
+      text-align: right;
+    }
+
+    .brand-name {
+      font-size: 1.15rem;
+      font-weight: 900;
+      display: block;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.7rem;
+      color: var(--accent-red);
+      letter-spacing: 1.5px;
+      display: block;
+    }
+
+    h1 {
+      font-family: 'Orbitron', 'Cairo', sans-serif;
+      font-size: clamp(1.5rem, 4vw, 2.1rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    p.desc {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 26px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      color: #d6d6e6;
+      direction: ltr;
+    }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 340px;
+      background: linear-gradient(135deg, var(--accent-red), #b81428);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.1rem;
+      padding: 15px 28px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 25px var(--accent-red-glow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-download:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(230, 36, 59, 0.55);
+    }
+
+    .note {
+      margin-top: 22px;
+      background: rgba(25, 211, 243, 0.07);
+      border: 1px solid rgba(25, 211, 243, 0.22);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.88rem;
+      color: #cceef6;
+      text-align: right;
+    }
+
+    footer {
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
 </head>
 <body>
-<header class="topbar">
-  <a class="brand" href="#top" aria-label="CameraShooter"><span class="brand-mark">CS</span><span>CAMERA<span class="red">SHOOTER</span></span></a>
-  <nav><a href="#about">عن اللعبة</a><a href="#features">المميزات</a><a href="#status">حالة التطوير</a></nav>
-  <a class="nav-cta" href="#download">تحميل</a>
-</header>
-<main id="top">
-<section class="hero">
-  <div class="hero-copy">
-    <p class="eyebrow"><span></span> مشروع قيد التطوير</p>
-    <h1>ادخل المواجهة.<br><span class="red">بلون فريقك.</span></h1>
-    <p class="lead">CameraShooter لعبة جماعية تجريبية تستخدم الكاميرا لعرض تجربة مواجهة افتراضية بين اللاعبين عبر الشبكة المحلية.</p>
-    <div class="hero-actions"><a class="primary" href="#download">تابع إصدار اللعبة <b>←</b></a><a class="secondary" href="#features">اكتشف المميزات</a></div>
-    <div class="hero-note"><span class="pulse"></span> لا يوجد إصدار نهائي قابل للتنزيل حالياً</div>
-  </div>
-  <div class="preview-wrap">
-    <div class="preview-label">GAME PREVIEW <span>ALPHA CONCEPT</span></div>
-    <div class="game-preview">
-      <div class="hud"><span>CAMERASHOOTER</span><span class="live">● DEMO</span></div>
-      <div class="scanlines"></div>
-      <div class="arena"><div class="target target-red"><i></i><b></b><em></em><small>PLAYER 01</small></div><div class="target target-blue"><i></i><b></b><em></em><small>PLAYER 02</small></div><div class="crosshair">+</div></div>
-      <div class="game-bottom"><span>TEAM RED <strong>03</strong></span><span>ROUND 01</span><span>TEAM BLUE <strong>02</strong></span></div>
+  <main class="card">
+    <div class="brand">
+      <div class="brand-badge">RR</div>
+      <div class="brand-text">
+        <span class="brand-name">ريد رابتور</span>
+        <span class="brand-sub">RED RAPTOR</span>
+      </div>
     </div>
-    <div class="preview-caption">تصميم توضيحي للواجهة — ليس لقطة من إصدار مكتمل.</div>
-  </div>
-</section>
-<section class="stats">
- <div><strong>2–8</strong><span>لاعبين مستهدفين</span></div><div><strong>10</strong><span>ألوان للاختيار</span></div><div><strong>LAN</strong><span>شبكة محلية</span></div><div><strong>FREE</strong><span>المشروع مجاني</span></div>
-</section>
-<section class="section" id="about">
- <p class="eyebrow">01 / ABOUT</p><h2>ما هي <span class="red">CameraShooter</span>؟</h2>
- <p class="section-text">فكرة اللعبة هي تحويل كاميرا الجهاز إلى جزء من تجربة لعب افتراضية. يختار كل لاعب فريقه ولونه، وتظهر المواجهة والنقاط داخل اللعبة. الهدف هو بناء تجربة جماعية بسيطة يمكن تطويرها تدريجياً.</p>
-</section>
-<section class="section features" id="features">
- <p class="eyebrow">02 / FEATURES</p><h2>مميزات نعمل عليها</h2>
- <div class="feature-grid">
-  <article><span class="num">01</span><h3>اللعب الجماعي</h3><p>تصميم اتصال محلي بين الأجهزة عبر Wi‑Fi.</p></article>
-  <article><span class="num">02</span><h3>الفرق والألوان</h3><p>اختيار فريق ولون مميز لكل لاعب من مجموعة ألوان.</p></article>
-  <article><span class="num">03</span><h3>النقاط</h3><p>نظام نقاط افتراضي تتم مزامنته بين اللاعبين.</p></article>
-  <article><span class="num">04</span><h3>الكاميرا</h3><p>استخدام الكاميرا ضمن تجربة لعب افتراضية، مع تطوير عرض اللاعبين تدريجياً.</p></article>
- </div>
-</section>
-<section class="status-section" id="status">
- <div><p class="eyebrow">03 / DEVELOPMENT</p><h2>نبنيها خطوة بخطوة.</h2><p>هذه نسخة موقع تعريفية للمشروع. ميزات البث المباشر، تتبع حدود اللاعبين، والتحقق من الإصابة ما زالت تحتاج إلى تنفيذ واختبار على أجهزة حقيقية.</p></div>
- <div class="status-card"><span class="status-dot"></span><div><strong>مرحلة التطوير</strong><small>نسخة تجريبية — ليست إصداراً نهائياً</small></div><span class="alpha">ALPHA</span></div>
-</section>
-<section class="download" id="download">
- <p class="eyebrow">04 / DOWNLOAD</p><h2>جاهز للتجربة؟</h2>
- <p>سنضيف ملف اللعبة هنا عندما يصبح إصدار قابل للتنزيل جاهزاً ومختبراً.</p>
- <button class="download-btn" type="button" disabled>تحميل اللعبة — قريباً</button>
- <small>لا يوجد ملف APK أو نسخة متصفح جاهزة حالياً.</small>
-</section>
-</main>
-<footer><a class="brand" href="#top"><span class="brand-mark">CS</span><span>CAMERA<span class="red">SHOOTER</span></span></a><span>© 2026 CameraShooter Project</span><a href="#top">العودة للأعلى ↑</a></footer>
-<script src="script.js"></script>
-</body></html>
+
+    <h1>CameraShooter: LIVE VIDEO ALPHA</h1>
+    <p class="desc">
+      اضغط على الزر بالأسفل لتحميل ملف اللعبة مباشرةً وتشغيله داخل محرك Godot Engine.
+    </p>
+
+    <div class="meta-row">
+      <span class="pill">ZIP • 9.79 KB</span>
+      <span class="pill">Godot Engine</span>
+      <span class="pill">Alpha</span>
+    </div>
+
+    <a href="./CameraShooter_LIVE_VIDEO_ALPHA.zip" download="CameraShooter_LIVE_VIDEO_ALPHA.zip" class="btn-download">
+      ⬇ تحميل اللعبة الآن
+    </a>
+
+    <div class="note">
+      <strong>ملاحظة:</strong> إذا لم يبدأ التحميل بعد النشر على GitHub Pages، تأكد أنك رفعت ملف
+      <code>CameraShooter_LIVE_VIDEO_ALPHA.zip</code> في نفس المجلد مع <code>index.html</code>.
+    </div>
+
+    <footer>
+      جميع الحقوق محفوظة © 2026 — <strong>ريد رابتور | Red Raptor</strong>
+    </footer>
+  </main>
+</body>
+</html>
